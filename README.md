@@ -1,2 +1,136 @@
-# Data-Quality-and-Reliable-Used-Car-Price-Prediction-in-Pakistan
-Used car price prediction in Pakistan using machine learning and data quality analysis.
+# Used Car Price Analysis and Prediction in Pakistan
+
+## Project Overview
+
+This is the Data Science Tools and Techniques (DSTT) term project. It studies historical used-car asking prices in Pakistan and develops a machine learning model to predict vehicle prices.
+
+The project covers the complete machine learning workflow:
+
+- Dataset loading and description
+- Data cleaning and handling missing values
+- Duplicate and outlier detection
+- Feature engineering and selection
+- Data preprocessing
+- Exploratory Data Analysis (EDA)
+- Training, validation, and testing
+- Model selection and training
+- Hyperparameter tuning
+- Model comparison and evaluation
+- Performance visualization
+- Final machine learning pipeline
+
+## Dataset Source
+
+- Dataset: Pakistan Used Car Prices 2023, Talha Barkaat Ahmad
+- URL: https://www.kaggle.com/datasets/talhabarkaatahmad/pakistan-used-car-prices-2023
+- Required file: `pakwheels_used_car_data_v02.csv`
+- Dataset size: 77,878 rows and 14 columns
+- Target: Advertised asking price in Pakistani Rupees (PKR)
+
+The archive also contains `pakwheels_used_cars.csv`. This file is not used because its manufacturing-year column contains incorrect values.
+
+## Required Libraries
+
+- Python 3.10 or newer
+- pandas
+- numpy
+- matplotlib
+- seaborn
+- scikit-learn
+- joblib
+- JupyterLab or Jupyter Notebook
+- IPython
+- ipywidgets
+
+## Setup
+
+1. Download the dataset from Kaggle.
+2. Extract `pakwheels_used_car_data_v02.csv`.
+3. Install the required libraries:
+
+   ```bash
+   python -m pip install -r requirements.txt
+   ```
+
+4. Start Jupyter:
+
+   ```bash
+   jupyter lab
+   ```
+
+## Steps to Execute the Notebooks
+
+1. Open `DSTT_Term_Project_Part1.ipynb`.
+2. Run the first code cell.
+3. Click **Upload CSV** and select `pakwheels_used_car_data_v02.csv`.
+4. Wait for the upload to finish.
+5. Run the remaining cells in order.
+6. Open `DSTT_Term_Project_Part2.ipynb`.
+7. Upload the same dataset when prompted.
+8. Execute the remaining cells sequentially to train and evaluate the models.
+
+## Folder Structure
+
+```text
+Data-Quality-and-Reliable-Used-Car-Price-Prediction-in-Pakistan/
+├── DSTT_Term_Project_Part1.ipynb
+├── DSTT_Term_Project_Part2.ipynb
+├── README.md
+├── requirements.txt
+└── .gitignore
+```
+
+## Machine Learning Models
+
+The following models are implemented and compared:
+
+1. Dummy Regressor
+2. Ridge Regression
+3. Log-Transformed Ridge Regression
+4. Random Forest Regressor
+5. Histogram Gradient Boosting Regressor
+
+Hyperparameter tuning is performed using RandomizedSearchCV.
+
+## Model Evaluation
+
+Models are evaluated using:
+
+- Mean Absolute Error (MAE)
+- Root Mean Squared Error (RMSE)
+- R² Score
+
+The final model is selected using validation MAE and evaluated on the held-out test dataset.
+
+### Final Model Results
+
+| Metric | Result |
+|---|---|
+| Selected Model | Random Forest Regressor |
+| MAE | PKR 377,488 |
+| RMSE | PKR 1,424,945 |
+| R² Score | 0.927 |
+
+## Results Visualization
+
+The notebooks include:
+
+- Price distribution analysis
+- Vehicle manufacturer and city comparisons
+- Feature correlations
+- Model performance comparisons
+- Actual versus predicted prices
+- Residual analysis
+- Prediction error analysis
+- Feature importance
+
+## Notes
+
+- The dataset contains historical advertisements, not current market prices.
+- The target represents advertised asking prices rather than final transaction prices.
+- Missing values are handled using preprocessing pipelines.
+- Training, validation, and testing sets are separated to reduce data leakage.
+- Listings priced above PKR 100 million are excluded from model training but retained in Part 1 analysis.
+- The final trained pipeline can be saved using joblib.
+- The dataset CSV is not included in the repository and must be uploaded separately.
+- Confirm the dataset licence before redistributing the source CSV.
